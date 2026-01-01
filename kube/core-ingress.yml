@@ -1,0 +1,104 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: huly-ingress
+  namespace: huly-v7
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+    nginx.ingress.kubernetes.io/use-regex: "true"
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+    # For WebSocket support (collaborator and transactor)
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    nginx.ingress.kubernetes.io/websocket-services: "collaborator,transactor"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: ops.boomdevs.net
+      http:
+        paths:
+          # Account service - needs to be at root for authentication
+          - path: /collaborator(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: collaborator
+                port:
+                  number: 80
+          
+          # Transactor service (WebSocket)
+          - path: /transactor(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: transactor
+                port:
+                  number: 80
+          
+          # Rekoni service
+          - path: /rekoni(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: rekoni
+                port:
+                  number: 80
+          
+          # Stats service
+          - path: /stats(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: stats
+                port:
+                  number: 80
+          
+          # Fulltext service
+          - path: /fulltext(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: fulltext
+                port:
+                  number: 80
+          
+          # MinIO console (optional, for admin access)
+          - path: /minio-console(/|$)(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: minio
+                port:
+                  number: 9001
+          
+          # Front service - MUST BE LAST (catches all other routes)
+          - path: /()(.*)
+            pathType: ImplementationSpecific
+            backend:
+              service:
+                name: front
+                port:
+                  number: 80
+
+---
+# Separate ingress for ops-api subdomain (account service)
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: huly-api-ingress
+  namespace: huly-v7
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: ops-api.boomdevs.net
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: account
+                port:
+                  number: 80

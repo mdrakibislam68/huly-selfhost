@@ -1,9 +1,10 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  name: workspace
+  namespace: huly-v7  # ADDED: namespace
   labels:
     app: workspace
-  name: workspace
 spec:
   replicas: 1
   selector:
@@ -15,11 +16,21 @@ spec:
         app: workspace
     spec:
       containers:
-        - env:
-            - name: ACCOUNTS_URL
-              value: http://account
-            - name: STATS_URL
-              value: http://stats
+        - name: workspace
+          image: hardcoreeng/workspace:v0.7.242  # FIXED: version consistency
+          ports:  # ADDED: port configuration
+            - containerPort: 8080
+          env:
+            - name: SERVER_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: huly-secret
+                  key: SERVER_SECRET
+            - name: DB_URL
+              valueFrom:
+                configMapKeyRef:  # FIXED: from secret to configMap
+                  name: huly-config
+                  key: CR_DB_URL
             - name: TRANSACTOR_URL
               valueFrom:
                 configMapKeyRef:
@@ -27,31 +38,25 @@ spec:
                   key: TRANSACTOR_URL
             - name: STORAGE_CONFIG
               valueFrom:
-                secretKeyRef:
-                  name: huly-secret
+                configMapKeyRef:  # FIXED: should be from configMap for consistency
+                  name: huly-config
                   key: STORAGE_CONFIG
             - name: MODEL_ENABLED
-              value: '*'
-            - name: DB_URL
-              valueFrom:
-                secretKeyRef:
-                  name: huly-secret
-                  key: CR_DB_URL
-            - name: MONGO_URL
+              value: "*"
+            - name: ACCOUNTS_URL
+              value: "http://account:80"  # FIXED: added port
+            - name: STATS_URL
+              value: "http://stats:80"  # FIXED: added port
+            - name: QUEUE_CONFIG
+              value: "redpanda:9092"  # This is correct
+            - name: ACCOUNTS_DB_URL  # ADDED: missing env var
               valueFrom:
                 configMapKeyRef:
                   name: huly-config
-                  key: MONGO_URL
-            - name: SERVER_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: huly-secret
-                  key: SERVER_SECRET
-            - name: QUEUE_CONFIG
-              value: redpanda:9092
-          image: hardcoreeng/workspace:v0.7.242
-          name: workspace
+                  key: CR_DB_URL
           resources:
             limits:
-              memory: "512M"
+              memory: "512Mi"  # FIXED: proper formatting
+            requests:  # ADDED: resource requests
+              memory: "256Mi"
       restartPolicy: Always

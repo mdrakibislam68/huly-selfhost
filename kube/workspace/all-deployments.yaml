@@ -1,0 +1,1178 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"account"},"name":"account","namespace":"huly-v7"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"account"}},"template":{"metadata":{"labels":{"app":"account"}},"spec":{"containers":[{"env":[{"name":"ACCOUNTS_URL","valueFrom":{"configMapKeyRef":{"key":"ACCOUNTS_URL","name":"huly-config"}}},{"name":"ACCOUNT_PORT","value":"3000"},{"name":"FRONT_URL","valueFrom":{"configMapKeyRef":{"key":"FRONT_URL","name":"huly-config"}}},{"name":"STATS_URL","value":"http://stats"},{"name":"STORAGE_CONFIG","valueFrom":{"secretKeyRef":{"key":"STORAGE_CONFIG","name":"huly-secret"}}},{"name":"MODEL_ENABLED","value":"*"},{"name":"DB_URL","valueFrom":{"secretKeyRef":{"key":"CR_DB_URL","name":"huly-secret"}}},{"name":"MONGO_URL","valueFrom":{"configMapKeyRef":{"key":"MONGO_URL","name":"huly-config"}}},{"name":"SERVER_SECRET","valueFrom":{"secretKeyRef":{"key":"SERVER_SECRET","name":"huly-secret"}}},{"name":"TRANSACTOR_URL","valueFrom":{"configMapKeyRef":{"key":"TRANSACTOR_URL","name":"huly-config"}}},{"name":"QUEUE_CONFIG","value":"redpanda:9092"}],"image":"hardcoreeng/account:v0.7.242","name":"account","ports":[{"containerPort":3000}],"resources":{"limits":{"memory":"512M"}}}],"restartPolicy":"Always"}}}}
+    creationTimestamp: "2025-11-08T10:37:36Z"
+    generation: 1
+    labels:
+      app: account
+    name: account
+    namespace: huly-v7
+    resourceVersion: "1975281"
+    uid: 2c326af7-1839-43d8-a65b-873fe996bada
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: account
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: account
+      spec:
+        containers:
+        - env:
+          - name: ACCOUNTS_URL
+            valueFrom:
+              configMapKeyRef:
+                key: ACCOUNTS_URL
+                name: huly-config
+          - name: ACCOUNT_PORT
+            value: "3000"
+          - name: FRONT_URL
+            valueFrom:
+              configMapKeyRef:
+                key: FRONT_URL
+                name: huly-config
+          - name: STATS_URL
+            value: http://stats
+          - name: STORAGE_CONFIG
+            valueFrom:
+              secretKeyRef:
+                key: STORAGE_CONFIG
+                name: huly-secret
+          - name: MODEL_ENABLED
+            value: '*'
+          - name: DB_URL
+            valueFrom:
+              secretKeyRef:
+                key: CR_DB_URL
+                name: huly-secret
+          - name: MONGO_URL
+            valueFrom:
+              configMapKeyRef:
+                key: MONGO_URL
+                name: huly-config
+          - name: SERVER_SECRET
+            valueFrom:
+              secretKeyRef:
+                key: SERVER_SECRET
+                name: huly-secret
+          - name: TRANSACTOR_URL
+            valueFrom:
+              configMapKeyRef:
+                key: TRANSACTOR_URL
+                name: huly-config
+          - name: QUEUE_CONFIG
+            value: redpanda:9092
+          image: hardcoreeng/account:v0.7.242
+          imagePullPolicy: IfNotPresent
+          name: account
+          ports:
+          - containerPort: 3000
+            protocol: TCP
+          resources:
+            limits:
+              memory: 512M
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2025-11-08T10:37:50Z"
+      lastUpdateTime: "2025-11-08T10:37:50Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2025-11-08T10:37:36Z"
+      lastUpdateTime: "2025-11-08T10:37:50Z"
+      message: ReplicaSet "account-98cf7c888" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"cockroachdb-single-node","namespace":"huly-v7"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"cockroach"}},"template":{"metadata":{"labels":{"app":"cockroach"}},"spec":{"containers":[{"args":["start-single-node","--accept-sql-without-tls"],"env":[{"name":"COCKROACH_DATABASE","value":"defaultdb"},{"name":"COCKROACH_USER","value":"selfhost"},{"name":"COCKROACH_PASSWORD","valueFrom":{"secretKeyRef":{"key":"COCKROACH_PASSWORD","name":"huly-secret"}}}],"image":"cockroachdb/cockroach:latest-v24.2","name":"cockroachdb","ports":[{"containerPort":26257},{"containerPort":8080}],"volumeMounts":[{"mountPath":"/cockroach/cockroach-data","name":"cockroachdb-data"},{"mountPath":"/cockroach/certs","name":"cockroachdb-certs"}]}],"volumes":[{"name":"cockroachdb-data","persistentVolumeClaim":{"claimName":"cockroachdb-data"}},{"name":"cockroachdb-certs","persistentVolumeClaim":{"claimName":"cockroachdb-certs"}}]}}}}
+    creationTimestamp: "2025-11-08T10:37:36Z"
+    generation: 1
+    name: cockroachdb-single-node
+    namespace: huly-v7
+    resourceVersion: "1974970"
+    uid: 79ad0dc6-390b-49a7-bb8e-6fa95f722fbe
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: cockroach
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: cockroach
+      spec:
+        containers:
+        - args:
+          - start-single-node
+          - --accept-sql-without-tls
+          env:
+          - name: COCKROACH_DATABASE
+            value: defaultdb
+          - name: COCKROACH_USER
+            value: selfhost
+          - name: COCKROACH_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: COCKROACH_PASSWORD
+                name: huly-secret
+          image: cockroachdb/cockroach:latest-v24.2
+          imagePullPolicy: IfNotPresent
+          name: cockroachdb
+          ports:
+          - containerPort: 26257
+            protocol: TCP
+          - containerPort: 8080
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /cockroach/cockroach-data
+            name: cockroachdb-data
+          - mountPath: /cockroach/certs
+            name: cockroachdb-certs
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - name: cockroachdb-data
+          persistentVolumeClaim:
+            claimName: cockroachdb-data
+        - name: cockroachdb-certs
+          persistentVolumeClaim:
+            claimName: cockroachdb-certs
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2025-11-08T10:37:41Z"
+      lastUpdateTime: "2025-11-08T10:37:41Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2025-11-08T10:37:36Z"
+      lastUpdateTime: "2025-11-08T10:37:41Z"
+      message: ReplicaSet "cockroachdb-single-node-7cfbf858f7" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"collaborator"},"name":"collaborator","namespace":"huly-v7"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"collaborator"}},"template":{"metadata":{"labels":{"app":"collaborator"}},"spec":{"containers":[{"env":[{"name":"ACCOUNTS_URL","value":"http://account"},{"name":"STATS_URL","value":"http://stats"},{"name":"COLLABORATOR_PORT","value":"3078"},{"name":"STORAGE_CONFIG","valueFrom":{"secretKeyRef":{"key":"STORAGE_CONFIG","name":"huly-secret"}}},{"name":"SECRET","valueFrom":{"secretKeyRef":{"key":"SERVER_SECRET","name":"huly-secret"}}}],"image":"hardcoreeng/collaborator:v0.7.242","name":"collaborator","ports":[{"containerPort":3078}],"resources":{"limits":{"memory":"512M"}}}],"restartPolicy":"Always"}}}}
+    creationTimestamp: "2025-11-08T10:37:41Z"
+    generation: 1
+    labels:
+      app: collaborator
+    name: collaborator
+    namespace: huly-v7
+    resourceVersion: "1975068"
+    uid: e281943a-9d59-41b8-ae0e-9625db793e31
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: collaborator
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: collaborator
+      spec:
+        containers:
+        - env:
+          - name: ACCOUNTS_URL
+            value: http://account
+          - name: STATS_URL
+            value: http://stats
+          - name: COLLABORATOR_PORT
+            value: "3078"
+          - name: STORAGE_CONFIG
+            valueFrom:
+              secretKeyRef:
+                key: STORAGE_CONFIG
+                name: huly-secret
+          - name: SECRET
+            valueFrom:
+              secretKeyRef:
+                key: SERVER_SECRET
+                name: huly-secret
+          image: hardcoreeng/collaborator:v0.7.242
+          imagePullPolicy: IfNotPresent
+          name: collaborator
+          ports:
+          - containerPort: 3078
+            protocol: TCP
+          resources:
+            limits:
+              memory: 512M
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2025-11-08T10:37:42Z"
+      lastUpdateTime: "2025-11-08T10:37:42Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2025-11-08T10:37:41Z"
+      lastUpdateTime: "2025-11-08T10:37:42Z"
+      message: ReplicaSet "collaborator-5bff5d9f9" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"elastic"},"name":"elastic","namespace":"huly-v7"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"elastic"}},"strategy":{"type":"Recreate"},"template":{"metadata":{"labels":{"app":"elastic"}},"spec":{"containers":[{"args":["/bin/sh","-c","chown -R 1000:1000 /usr/share/elasticsearch/data;\napt-get update \u0026\u0026 apt-get install -y curl;\n./bin/elasticsearch-plugin list | grep -q ingest-attachment || yes | ./bin/elasticsearch-plugin install --silent ingest-attachment;\n/usr/local/bin/docker-entrypoint.sh eswrapper"],"env":[{"name":"BITNAMI_DEBUG","value":"true"},{"name":"ELASTICSEARCH_PORT_NUMBER","value":"9200"},{"name":"ES_JAVA_OPTS","value":"-Xms1024m -Xmx1024m"},{"name":"discovery.type","value":"single-node"},{"name":"http.cors.allow-origin","value":"http://localhost:8082"},{"name":"http.cors.enabled","value":"true"}],"image":"elasticsearch:7.14.2","livenessProbe":{"exec":{"command":["/bin/sh","-c","curl -s http://localhost:9200/_cluster/health | grep -vq '\"status\":\"red\"'"]},"failureThreshold":10,"initialDelaySeconds":60,"periodSeconds":20},"name":"elastic","ports":[{"containerPort":9200,"protocol":"TCP"}],"volumeMounts":[{"mountPath":"/usr/share/elasticsearch/data","name":"elastic"}]}],"restartPolicy":"Always","securityContext":{"fsGroup":1000,"runAsGroup":1000,"runAsUser":1000},"volumes":[{"name":"elastic","persistentVolumeClaim":{"claimName":"elastic"}}]}}}}
+    creationTimestamp: "2025-11-08T10:37:41Z"
+    generation: 1
+    labels:
+      app: elastic
+    name: elastic
+    namespace: huly-v7
+    resourceVersion: "1975241"
+    uid: af338d23-350a-48c8-81f8-5606b99d0f15
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: elastic
+    strategy:
+      type: Recreate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: elastic
+      spec:
+        containers:
+        - args:
+          - /bin/sh
+          - -c
+          - |-
+            chown -R 1000:1000 /usr/share/elasticsearch/data;
+            apt-get update && apt-get install -y curl;
+            ./bin/elasticsearch-plugin list | grep -q ingest-attachment || yes | ./bin/elasticsearch-plugin install --silent ingest-attachment;
+            /usr/local/bin/docker-entrypoint.sh eswrapper
+          env:
+          - name: BITNAMI_DEBUG
+            value: "true"
+          - name: ELASTICSEARCH_PORT_NUMBER
+            value: "9200"
+          - name: ES_JAVA_OPTS
+            value: -Xms1024m -Xmx1024m
+          - name: discovery.type
+            value: single-node
+          - name: http.cors.allow-origin
+            value: http://localhost:8082
+          - name: http.cors.enabled
+            value: "true"
+          image: elasticsearch:7.14.2
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            exec:
+              command:
+              - /bin/sh
+              - -c
+              - curl -s http://localhost:9200/_cluster/health | grep -vq '"status":"red"'
+            failureThreshold: 10
+            initialDelaySeconds: 60
+            periodSeconds: 20
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: elastic
+          ports:
+          - containerPort: 9200
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /usr/share/elasticsearch/data
+            name: elastic
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext:
+          fsGroup: 1000
+          runAsGroup: 1000
+          runAsUser: 1000
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - name: elastic
+          persistentVolumeClaim:
+            claimName: elastic
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2025-11-08T10:37:47Z"
+      lastUpdateTime: "2025-11-08T10:37:47Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2025-11-08T10:37:41Z"
+      lastUpdateTime: "2025-11-08T10:37:47Z"
+      message: ReplicaSet "elastic-69cc69b6c4" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"front"},"name":"front","namespace":"huly-v7"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"front"}},"template":{"metadata":{"labels":{"app":"front"}},"spec":{"containers":[{"env":[{"name":"ACCOUNTS_URL","valueFrom":{"configMapKeyRef":{"key":"ACCOUNTS_URL","name":"huly-config"}}},{"name":"ACCOUNTS_URL_INTERNAL","value":"http://account"},{"name":"CALENDAR_URL","value":"http://calendar"},{"name":"COLLABORATOR_URL","valueFrom":{"configMapKeyRef":{"key":"COLLABORATOR_URL","name":"huly-config"}}},{"name":"DEFAULT_LANGUAGE","value":"en"},{"name":"ELASTIC_URL","valueFrom":{"configMapKeyRef":{"key":"ELASTIC_URL","name":"huly-config"}}},{"name":"GMAIL_URL","value":"http://gmail:8088"},{"name":"STORAGE_CONFIG","valueFrom":{"secretKeyRef":{"key":"STORAGE_CONFIG","name":"huly-secret"}}},{"name":"MONGO_URL","valueFrom":{"configMapKeyRef":{"key":"MONGO_URL","name":"huly-config"}}},{"name":"REKONI_URL","valueFrom":{"configMapKeyRef":{"key":"REKONI_URL","name":"huly-config"}}},{"name":"SERVER_PORT","value":"8080"},{"name":"SERVER_SECRET","valueFrom":{"secretKeyRef":{"key":"SERVER_SECRET","name":"huly-secret"}}},{"name":"TELEGRAM_URL","value":"http://telegram:8086"},{"name":"TITLE","value":"Huly Self Hosted"},{"name":"UPLOAD_URL","value":"/files"},{"name":"STATS_URL","value":"http://stats"},{"name":"DESKTOP_UPDATES_CHANNEL","value":"selfhost"}],"image":"hardcoreeng/front:v0.7.242","name":"front","ports":[{"containerPort":8080}]}],"restartPolicy":"Always"}}}}
+    creationTimestamp: "2025-11-08T10:37:41Z"
+    generation: 1
+    labels:
+      app: front
+    name: front
+    namespace: huly-v7
+    resourceVersion: "1975132"
+    uid: c3bd7cfd-e764-43c7-91fa-d49b0ed62bbd
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: front
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: front
+      spec:
+        containers:
+        - env:
+          - name: ACCOUNTS_URL
+            valueFrom:
+              configMapKeyRef:
+                key: ACCOUNTS_URL
+                name: huly-config
+          - name: ACCOUNTS_URL_INTERNAL
+            value: http://account
+          - name: CALENDAR_URL
+            value: http://calendar
+          - name: COLLABORATOR_URL
+            valueFrom:
+              configMapKeyRef:
+                key: COLLABORATOR_URL
+                name: huly-config
+          - name: DEFAULT_LANGUAGE
+            value: en
+          - name: ELASTIC_URL
+            valueFrom:
+              configMapKeyRef:
+                key: ELASTIC_URL
+                name: huly-config
+          - name: GMAIL_URL
+            value: http://gmail:8088
+          - name: STORAGE_CONFIG
+            valueFrom:
+              secretKeyRef:
+                key: STORAGE_CONFIG
+                name: huly-secret
+          - name: MONGO_URL
+            valueFrom:
+              configMapKeyRef:
+                key: MONGO_URL
+                name: huly-config
+          - name: REKONI_URL
+            valueFrom:
+              configMapKeyRef:
+                key: REKONI_URL
+                name: huly-config
+          - name: SERVER_PORT
+            value: "8080"
+          - name: SERVER_SECRET
+            valueFrom:
+              secretKeyRef:
+                key: SERVER_SECRET
+                name: huly-secret
+          - name: TELEGRAM_URL
+            value: http://telegram:8086
+          - name: TITLE
+            value: Huly Self Hosted
+          - name: UPLOAD_URL
+            value: /files
+          - name: STATS_URL
+            value: http://stats
+          - name: DESKTOP_UPDATES_CHANNEL
+            value: selfhost
+          image: hardcoreeng/front:v0.7.242
+          imagePullPolicy: IfNotPresent
+          name: front
+          ports:
+          - containerPort: 8080
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2025-11-08T10:37:43Z"
+      lastUpdateTime: "2025-11-08T10:37:43Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2025-11-08T10:37:41Z"
+      lastUpdateTime: "2025-11-08T10:37:43Z"
+      message: ReplicaSet "front-5cd8484ddf" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"fulltext"},"name":"fulltext","namespace":"huly-v7"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"fulltext"}},"template":{"metadata":{"labels":{"app":"fulltext"}},"spec":{"containers":[{"env":[{"name":"SERVER_SECRET","valueFrom":{"secretKeyRef":{"key":"SERVER_SECRET","name":"huly-secret"}}},{"name":"DB_URL","valueFrom":{"secretKeyRef":{"key":"CR_DB_URL","name":"huly-secret"}}},{"name":"FULLTEXT_DB_URL","valueFrom":{"configMapKeyRef":{"key":"ELASTIC_URL","name":"huly-config"}}},{"name":"ELASTIC_INDEX_NAME","valueFrom":{"configMapKeyRef":{"key":"ELASTIC_INDEX_NAME","name":"huly-config"}}},{"name":"STORAGE_CONFIG","valueFrom":{"secretKeyRef":{"key":"STORAGE_CONFIG","name":"huly-secret"}}},{"name":"REKONI_URL","value":"http://rekoni"},{"name":"ACCOUNTS_URL","value":"http://account"},{"name":"STATS_URL","value":"http://stats"},{"name":"QUEUE_CONFIG","value":"redpanda:9092"}],"image":"hardcoreeng/fulltext:v0.7.242","name":"fulltext","ports":[{"containerPort":4700,"hostPort":4700,"protocol":"TCP"}],"resources":{"limits":{"memory":"512M"}}}],"restartPolicy":"Always"}}}}
+    creationTimestamp: "2025-11-08T10:37:41Z"
+    generation: 1
+    labels:
+      app: fulltext
+    name: fulltext
+    namespace: huly-v7
+    resourceVersion: "1975176"
+    uid: 4ee12185-5f23-4de1-92da-0160b9882fa1
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: fulltext
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: fulltext
+      spec:
+        containers:
+        - env:
+          - name: SERVER_SECRET
+            valueFrom:
+              secretKeyRef:
+                key: SERVER_SECRET
+                name: huly-secret
+          - name: DB_URL
+            valueFrom:
+              secretKeyRef:
+                key: CR_DB_URL
+                name: huly-secret
+          - name: FULLTEXT_DB_URL
+            valueFrom:
+              configMapKeyRef:
+                key: ELASTIC_URL
+                name: huly-config
+          - name: ELASTIC_INDEX_NAME
+            valueFrom:
+              configMapKeyRef:
+                key: ELASTIC_INDEX_NAME
+                name: huly-config
+          - name: STORAGE_CONFIG
+            valueFrom:
+              secretKeyRef:
+                key: STORAGE_CONFIG
+                name: huly-secret
+          - name: REKONI_URL
+            value: http://rekoni
+          - name: ACCOUNTS_URL
+            value: http://account
+          - name: STATS_URL
+            value: http://stats
+          - name: QUEUE_CONFIG
+            value: redpanda:9092
+          image: hardcoreeng/fulltext:v0.7.242
+          imagePullPolicy: IfNotPresent
+          name: fulltext
+          ports:
+          - containerPort: 4700
+            hostPort: 4700
+            protocol: TCP
+          resources:
+            limits:
+              memory: 512M
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2025-11-08T10:37:44Z"
+      lastUpdateTime: "2025-11-08T10:37:44Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2025-11-08T10:37:41Z"
+      lastUpdateTime: "2025-11-08T10:37:44Z"
+      message: ReplicaSet "fulltext-79bc4d7b94" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"minio"},"name":"minio","namespace":"huly-v7"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"minio"}},"strategy":{"type":"Recreate"},"template":{"metadata":{"labels":{"app":"minio"}},"spec":{"containers":[{"args":["server","/data","--address",":9000","--console-address",":9001"],"image":"minio/minio","name":"minio","ports":[{"containerPort":9000,"hostPort":9000,"protocol":"TCP"},{"containerPort":9001,"hostPort":9001,"protocol":"TCP"}],"volumeMounts":[{"mountPath":"/data","name":"files"}]}],"restartPolicy":"Always","volumes":[{"name":"files","persistentVolumeClaim":{"claimName":"files"}}]}}}}
+    creationTimestamp: "2025-11-08T10:37:41Z"
+    generation: 1
+    labels:
+      app: minio
+    name: minio
+    namespace: huly-v7
+    resourceVersion: "1975261"
+    uid: e300df85-f8a4-45df-97fe-d66060bf6d37
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: minio
+    strategy:
+      type: Recreate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: minio
+      spec:
+        containers:
+        - args:
+          - server
+          - /data
+          - --address
+          - :9000
+          - --console-address
+          - :9001
+          image: minio/minio
+          imagePullPolicy: Always
+          name: minio
+          ports:
+          - containerPort: 9000
+            hostPort: 9000
+            protocol: TCP
+          - containerPort: 9001
+            hostPort: 9001
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /data
+            name: files
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - name: files
+          persistentVolumeClaim:
+            claimName: files
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2025-11-08T10:37:48Z"
+      lastUpdateTime: "2025-11-08T10:37:48Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2025-11-08T10:37:42Z"
+      lastUpdateTime: "2025-11-08T10:37:48Z"
+      message: ReplicaSet "minio-5cfdfd769d" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"redpanda"},"name":"redpanda","namespace":"huly-v7"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"redpanda"}},"template":{"metadata":{"labels":{"app":"redpanda"}},"spec":{"containers":[{"args":["redpanda","start","--kafka-addr internal://0.0.0.0:9092,external://0.0.0.0:19092","--advertise-kafka-addr internal://redpanda:9092,external://localhost:19092","--pandaproxy-addr internal://0.0.0.0:8082,external://0.0.0.0:18082","--advertise-pandaproxy-addr internal://redpanda:8082,external://localhost:18082","--schema-registry-addr internal://0.0.0.0:8081,external://0.0.0.0:18081","--rpc-addr 0.0.0.0:33145","--advertise-rpc-addr redpanda:33145","--mode dev-container","--smp 1","--default-log-level=info"],"env":[{"name":"REDPANDA_SUPERUSER_USERNAME","value":"superuser"},{"name":"REDPANDA_SUPERUSER_PASSWORD","valueFrom":{"secretKeyRef":{"key":"REDPANDA_SUPERUSER_PASSWORD","name":"huly-secret"}}},{"name":"NAMESPACE","valueFrom":{"fieldRef":{"fieldPath":"metadata.namespace"}}}],"image":"docker.redpanda.com/redpandadata/redpanda:v24.3.6","name":"redpanda","ports":[{"containerPort":9092},{"containerPort":33145}],"resources":{"limits":{"memory":"512M"}},"volumeMounts":[{"mountPath":"/var/lib/redpanda/data","name":"redpanda"}]}],"restartPolicy":"Always","volumes":[{"name":"redpanda","persistentVolumeClaim":{"claimName":"redpanda"}}]}}}}
+    creationTimestamp: "2025-11-08T10:37:42Z"
+    generation: 1
+    labels:
+      app: redpanda
+    name: redpanda
+    namespace: huly-v7
+    resourceVersion: "1975269"
+    uid: ec35e42b-b9a8-4af8-9443-ebaf14356a1c
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: redpanda
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: redpanda
+      spec:
+        containers:
+        - args:
+          - redpanda
+          - start
+          - --kafka-addr internal://0.0.0.0:9092,external://0.0.0.0:19092
+          - --advertise-kafka-addr internal://redpanda:9092,external://localhost:19092
+          - --pandaproxy-addr internal://0.0.0.0:8082,external://0.0.0.0:18082
+          - --advertise-pandaproxy-addr internal://redpanda:8082,external://localhost:18082
+          - --schema-registry-addr internal://0.0.0.0:8081,external://0.0.0.0:18081
+          - --rpc-addr 0.0.0.0:33145
+          - --advertise-rpc-addr redpanda:33145
+          - --mode dev-container
+          - --smp 1
+          - --default-log-level=info
+          env:
+          - name: REDPANDA_SUPERUSER_USERNAME
+            value: superuser
+          - name: REDPANDA_SUPERUSER_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                key: REDPANDA_SUPERUSER_PASSWORD
+                name: huly-secret
+          - name: NAMESPACE
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+          image: docker.redpanda.com/redpandadata/redpanda:v24.3.6
+          imagePullPolicy: IfNotPresent
+          name: redpanda
+          ports:
+          - containerPort: 9092
+            protocol: TCP
+          - containerPort: 33145
+            protocol: TCP
+          resources:
+            limits:
+              memory: 512M
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /var/lib/redpanda/data
+            name: redpanda
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - name: redpanda
+          persistentVolumeClaim:
+            claimName: redpanda
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2025-11-08T10:37:49Z"
+      lastUpdateTime: "2025-11-08T10:37:49Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2025-11-08T10:37:42Z"
+      lastUpdateTime: "2025-11-08T10:37:49Z"
+      message: ReplicaSet "redpanda-65bb74ff45" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"rekoni"},"name":"rekoni","namespace":"huly-v7"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"rekoni"}},"template":{"metadata":{"labels":{"app":"rekoni"}},"spec":{"containers":[{"env":[{"name":"SECRET","valueFrom":{"secretKeyRef":{"key":"SERVER_SECRET","name":"huly-secret"}}}],"image":"hardcoreeng/rekoni-service:v0.7.242","name":"rekoni","ports":[{"containerPort":4004,"hostPort":4004,"protocol":"TCP"}],"resources":{"limits":{"memory":"500M"}}}],"restartPolicy":"Always"}}}}
+    creationTimestamp: "2025-11-08T10:37:42Z"
+    generation: 1
+    labels:
+      app: rekoni
+    name: rekoni
+    namespace: huly-v7
+    resourceVersion: "1975183"
+    uid: 3fbedbf0-a0ad-4964-a44b-70eff9575344
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: rekoni
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: rekoni
+      spec:
+        containers:
+        - env:
+          - name: SECRET
+            valueFrom:
+              secretKeyRef:
+                key: SERVER_SECRET
+                name: huly-secret
+          image: hardcoreeng/rekoni-service:v0.7.242
+          imagePullPolicy: IfNotPresent
+          name: rekoni
+          ports:
+          - containerPort: 4004
+            hostPort: 4004
+            protocol: TCP
+          resources:
+            limits:
+              memory: 500M
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2025-11-08T10:37:45Z"
+      lastUpdateTime: "2025-11-08T10:37:45Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2025-11-08T10:37:42Z"
+      lastUpdateTime: "2025-11-08T10:37:45Z"
+      message: ReplicaSet "rekoni-89cd7c8c8" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"stats"},"name":"stats","namespace":"huly-v7"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"stats"}},"template":{"metadata":{"labels":{"app":"stats"}},"spec":{"containers":[{"env":[{"name":"PORT","value":"4900"},{"name":"SERVER_SECRET","valueFrom":{"secretKeyRef":{"key":"SERVER_SECRET","name":"huly-secret"}}}],"image":"hardcoreeng/stats:v0.7.242","name":"stats","ports":[{"containerPort":4900,"hostPort":4900,"protocol":"TCP"}],"resources":{"limits":{"memory":"500M"}}}],"restartPolicy":"Always"}}}}
+    creationTimestamp: "2025-11-08T10:37:43Z"
+    generation: 1
+    labels:
+      app: stats
+    name: stats
+    namespace: huly-v7
+    resourceVersion: "1975195"
+    uid: be6bcf4a-f879-4b03-b0c6-11dabd310fcb
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: stats
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: stats
+      spec:
+        containers:
+        - env:
+          - name: PORT
+            value: "4900"
+          - name: SERVER_SECRET
+            valueFrom:
+              secretKeyRef:
+                key: SERVER_SECRET
+                name: huly-secret
+          image: hardcoreeng/stats:v0.7.242
+          imagePullPolicy: IfNotPresent
+          name: stats
+          ports:
+          - containerPort: 4900
+            hostPort: 4900
+            protocol: TCP
+          resources:
+            limits:
+              memory: 500M
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2025-11-08T10:37:45Z"
+      lastUpdateTime: "2025-11-08T10:37:45Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2025-11-08T10:37:43Z"
+      lastUpdateTime: "2025-11-08T10:37:45Z"
+      message: ReplicaSet "stats-5db9d6d44b" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"transactor"},"name":"transactor","namespace":"huly-v7"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"transactor"}},"template":{"metadata":{"labels":{"app":"transactor"}},"spec":{"containers":[{"env":[{"name":"ACCOUNTS_URL","value":"http://account"},{"name":"FULLTEXT_URL","value":"http://fulltext"},{"name":"FRONT_URL","valueFrom":{"configMapKeyRef":{"key":"FRONT_URL","name":"huly-config"}}},{"name":"STATS_URL","value":"http://stats"},{"name":"STORAGE_CONFIG","valueFrom":{"secretKeyRef":{"key":"STORAGE_CONFIG","name":"huly-secret"}}},{"name":"MONGO_URL","valueFrom":{"configMapKeyRef":{"key":"MONGO_URL","name":"huly-config"}}},{"name":"DB_URL","valueFrom":{"secretKeyRef":{"key":"CR_DB_URL","name":"huly-secret"}}},{"name":"SERVER_CURSOR_MAXTIMEMS","value":"30000"},{"name":"SERVER_PORT","value":"3333"},{"name":"SERVER_SECRET","valueFrom":{"secretKeyRef":{"key":"SERVER_SECRET","name":"huly-secret"}}},{"name":"QUEUE_CONFIG","value":"redpanda:9092"}],"image":"hardcoreeng/transactor:v0.7.242","name":"transactor","ports":[{"containerPort":3333,"hostPort":3333,"protocol":"TCP"}]}],"restartPolicy":"Always"}}}}
+    creationTimestamp: "2025-11-08T10:37:43Z"
+    generation: 1
+    labels:
+      app: transactor
+    name: transactor
+    namespace: huly-v7
+    resourceVersion: "1975226"
+    uid: 787baa6f-ae47-4894-894b-06fcffdf5365
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: transactor
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: transactor
+      spec:
+        containers:
+        - env:
+          - name: ACCOUNTS_URL
+            value: http://account
+          - name: FULLTEXT_URL
+            value: http://fulltext
+          - name: FRONT_URL
+            valueFrom:
+              configMapKeyRef:
+                key: FRONT_URL
+                name: huly-config
+          - name: STATS_URL
+            value: http://stats
+          - name: STORAGE_CONFIG
+            valueFrom:
+              secretKeyRef:
+                key: STORAGE_CONFIG
+                name: huly-secret
+          - name: MONGO_URL
+            valueFrom:
+              configMapKeyRef:
+                key: MONGO_URL
+                name: huly-config
+          - name: DB_URL
+            valueFrom:
+              secretKeyRef:
+                key: CR_DB_URL
+                name: huly-secret
+          - name: SERVER_CURSOR_MAXTIMEMS
+            value: "30000"
+          - name: SERVER_PORT
+            value: "3333"
+          - name: SERVER_SECRET
+            valueFrom:
+              secretKeyRef:
+                key: SERVER_SECRET
+                name: huly-secret
+          - name: QUEUE_CONFIG
+            value: redpanda:9092
+          image: hardcoreeng/transactor:v0.7.242
+          imagePullPolicy: IfNotPresent
+          name: transactor
+          ports:
+          - containerPort: 3333
+            hostPort: 3333
+            protocol: TCP
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: "2025-11-08T10:37:46Z"
+      lastUpdateTime: "2025-11-08T10:37:46Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2025-11-08T10:37:43Z"
+      lastUpdateTime: "2025-11-08T10:37:46Z"
+      message: ReplicaSet "transactor-8f77667d7" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "6"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"workspace"},"name":"workspace","namespace":"huly-v7"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"workspace"}},"template":{"metadata":{"labels":{"app":"workspace"}},"spec":{"containers":[{"env":[{"name":"ACCOUNTS_URL","value":"https://ops-api.boomdevs.net"},{"name":"STATS_URL","value":"https://stats-ops.boomdevs.net"},{"name":"CR_DB_URL","value":"postgresql://selfhost:cockroach_user_secret@cockroach:26257/account?sslmode=disable\u0026client_encoding=UTF8"},{"name":"ACCOUNT_DB_URL","value":"postgresql://selfhost:cockroach_user_secret@cockroach:26257/account?sslmode=disable\u0026client_encoding=UTF8"},{"name":"PGCLIENTENCODING","value":"UTF8"},{"name":"TRANSACTOR_URL","valueFrom":{"configMapKeyRef":{"key":"TRANSACTOR_URL","name":"huly-config"}}},{"name":"STORAGE_CONFIG","valueFrom":{"secretKeyRef":{"key":"STORAGE_CONFIG","name":"huly-secret"}}},{"name":"MODEL_ENABLED","value":"*"},{"name":"DB_URL","valueFrom":{"secretKeyRef":{"key":"CR_DB_URL","name":"huly-secret"}}},{"name":"MONGO_URL","valueFrom":{"configMapKeyRef":{"key":"MONGO_URL","name":"huly-config"}}},{"name":"SERVER_SECRET","valueFrom":{"secretKeyRef":{"key":"SERVER_SECRET","name":"huly-secret"}}},{"name":"QUEUE_CONFIG","value":"redpanda:9092"}],"image":"hardcoreeng/workspace:v0.7.242","name":"workspace","resources":{"limits":{"memory":"512M"}}}],"restartPolicy":"Always"}}}}
+    creationTimestamp: "2025-11-09T07:45:31Z"
+    generation: 6
+    labels:
+      app: workspace
+    name: workspace
+    namespace: huly-v7
+    resourceVersion: "2160766"
+    uid: a6b724b8-01a0-4479-bbd2-d5bea855440e
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: workspace
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: workspace
+      spec:
+        containers:
+        - env:
+          - name: ACCOUNTS_URL
+            value: https://ops-api.boomdevs.net
+          - name: STATS_URL
+            value: https://stats-ops.boomdevs.net
+          - name: CR_DB_URL
+            value: postgresql://selfhost:cockroach_user_secret@cockroach:26257/account?sslmode=disable&client_encoding=UTF8
+          - name: PGCLIENTENCODING
+            value: UTF8
+          - name: TRANSACTOR_URL
+            valueFrom:
+              configMapKeyRef:
+                key: TRANSACTOR_URL
+                name: huly-config
+          - name: STORAGE_CONFIG
+            valueFrom:
+              secretKeyRef:
+                key: STORAGE_CONFIG
+                name: huly-secret
+          - name: MODEL_ENABLED
+            value: '*'
+          - name: DB_URL
+            valueFrom:
+              secretKeyRef:
+                key: CR_DB_URL
+                name: huly-secret
+          - name: MONGO_URL
+            valueFrom:
+              configMapKeyRef:
+                key: MONGO_URL
+                name: huly-config
+          - name: SERVER_SECRET
+            valueFrom:
+              secretKeyRef:
+                key: SERVER_SECRET
+                name: huly-secret
+          - name: QUEUE_CONFIG
+            value: redpanda:9092
+          image: hardcoreeng/workspace:v0.7.242
+          imagePullPolicy: IfNotPresent
+          name: workspace
+          resources:
+            limits:
+              memory: 512M
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    conditions:
+    - lastTransitionTime: "2025-11-09T07:45:31Z"
+      lastUpdateTime: "2025-11-09T13:19:50Z"
+      message: ReplicaSet "workspace-96bc5b5d7" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2025-11-09T13:20:35Z"
+      lastUpdateTime: "2025-11-09T13:20:35Z"
+      message: Deployment does not have minimum availability.
+      reason: MinimumReplicasUnavailable
+      status: "False"
+      type: Available
+    observedGeneration: 6
+    replicas: 1
+    unavailableReplicas: 1
+    updatedReplicas: 1
+kind: List
+metadata:
+  resourceVersion: ""
